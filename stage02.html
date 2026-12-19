@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ANOANIMUS // 02</title>
+<style>
+body {
+  background: black;
+  color: #ccc;
+  font: 15px Consolas, monospace;
+  padding: 18px;
+}
+input {
+  background: black;
+  color: #ccc;
+  border: none;
+  outline: none;
+  font: inherit;
+  width: 250px;
+}
+</style>
+</head>
+<body>
+
+<div>
+ANOANIMUS SYSTEM<br>
+-----------------<br><br>
+FILE 002 / 012<br><br>
+RECOVERED AUDIO FRAGMENT<br>
+<br>
+"The sound is not the message."<br><br>
+unknown.wav<br><br>
+ANALYSIS REQUIRED.<br><br>
+C:\ANOANIMUS&gt; <input id="answer" autofocus>
+</div>
+
+<script>
+document.getElementById("answer").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    if (e.target.value.trim().toUpperCase() === "SEQUENCE") {
+      alert("ACCESS GRANTED");
+    } else {
+      alert("ACCESS DENIED");
+    }
+    e.target.value = "";
+  }
+});
+</script>
+
+</body>
+</html>
