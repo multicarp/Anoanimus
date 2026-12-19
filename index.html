@@ -73,41 +73,56 @@ IDENTIFICATION REQUIRED.
 </div>
 
 <script>
-const input = document.getElementById("command");
-const terminal = document.getElementById("terminal");
+(function(){
+    const _0x = [
+        "\x63\x6f\x6d\x6d\x61\x6e\x64",
+        "\x74\x65\x72\x6d\x69\x6e\x61\x6c",
+        "\x41\x52\x43\x48\x49\x56\x45",
+        "\x41\x43\x43\x45\x53\x53\x20\x47\x52\x41\x4e\x54\x45\x44\x2e",
+        "\x4c\x4f\x41\x44\x49\x4e\x47\x2e\x2e\x2e",
+        "\x45\x52\x52\x4f\x52\x3a\x20\x49\x4e\x56\x41\x4c\x49\x44\x20\x43\x4f\x4d\x4d\x41\x4e\x44\x2e",
+        "\x73\x74\x61\x67\x65\x30\x32\x2e\x68\x74\x6d\x6c"
+    ];
 
-input.focus();
+    const _0xi = document.getElementById(_0x[0]);
+    const _0xt = document.getElementById(_0x[1]);
 
-document.addEventListener("click", () => input.focus());
+    _0xi.focus();
 
-input.addEventListener("keydown", function(e) {
-  if (e.key !== "Enter") return;
+    document.addEventListener("click", function(){
+        _0xi.focus();
+    });
 
-  const value = input.value.trim().toUpperCase();
+    _0xi.addEventListener("keydown", function(_0xe){
+        if (_0xe.key !== "Enter") return;
 
-  terminal.textContent +=
-    "\nC:\\ANOANIMUS> " + input.value + "\n";
+        const _0xv = _0xi.value.trim().toUpperCase();
 
-  if (value === "ARCHIVE") {
-    terminal.textContent +=
-      "ACCESS GRANTED.\nLOADING...\n";
+        _0xt.textContent +=
+            "\nC:\\ANOANIMUS> " + _0xi.value + "\n";
 
-    input.disabled = true;
+        if (_0xv === _0x[2]) {
 
-    setTimeout(() => {
-      location.href = "stage02.html";
-    }, 1200);
+            _0xt.textContent +=
+                _0x[3] + "\n" +
+                _0x[4] + "\n";
 
-  } else {
-    terminal.textContent +=
-      "ERROR: INVALID COMMAND.\n";
-  }
+            _0xi.disabled = true;
 
-  input.value = "";
-  window.scrollTo(0, document.body.scrollHeight);
-});
+            setTimeout(function(){
+                location.href = _0x[6];
+            }, 1200);
+
+        } else {
+            _0xt.textContent +=
+                _0x[5] + "\n";
+        }
+
+        _0xi.value = "";
+        window.scrollTo(0, document.body.scrollHeight);
+    });
+})();
 </script>
 
 </body>
 </html>
-
