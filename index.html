@@ -4,93 +4,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANOANIMUS</title>
+<title>Command Prompt</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
-  background: #050505;
-  color: #b7b7b7;
-  font-family: monospace;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
   margin: 0;
+  background: #000;
+  color: #ccc;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  min-height: 100vh;
+  padding: 18px;
 }
 
-main {
-  width: min(440px, 90%);
-  text-align: center;
+#terminal {
+  white-space: pre-wrap;
+  line-height: 1.5;
 }
 
-h1 {
-  color: #eee;
-  letter-spacing: 12px;
-  font-size: 30px;
+.input-line {
+  display: flex;
+  align-items: center;
 }
 
-p {
-  color: #666;
-  font-size: 11px;
-  letter-spacing: 3px;
+input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ccc;
+  font: inherit;
+  caret-color: #ccc;
 }
 
-hr {
-  border: 0;
-  border-top: 1px solid #252525;
-  margin: 35px 0;
+.cursor {
+  animation: blink 1s steps(2) infinite;
 }
 
-input, button {
-  width: 100%;
-  padding: 14px;
-  background: #0b0b0b;
-  border: 1px solid #333;
-  color: #ddd;
-  font-family: monospace;
-  margin-top: 10px;
-}
-
-button { cursor: pointer; }
-button:hover { background: #191919; }
-
-#message {
-  margin-top: 25px;
-  color: #aaa;
-  font-size: 12px;
+@keyframes blink {
+  50% { opacity: 0; }
 }
 </style>
 </head>
+
 <body>
-<main>
-  <h1>ANOANIMUS</h1>
-  <p>UNKNOWN ORIGIN // NO AUTHOR</p>
-  <hr>
-  <p>IDENTIFICATION REQUIRED</p>
 
-  <input id="key" placeholder="ENTER ACCESS KEY">
-  <button onclick="verify()">SUBMIT</button>
+<div id="terminal">
+Microsoft Windows [Version 5.1.2600]
+(C) Copyright Microsoft Corp.
 
-  <div id="message"></div>
-</main>
+C:\Documents and Settings\Unknown>system.exe
+
+ANOANIMUS SYSTEM
+----------------
+
+IDENTIFICATION REQUIRED.
+
+</div>
+
+<div class="input-line">
+<span>C:\ANOANIMUS&gt;&nbsp;</span>
+<input id="command" autofocus autocomplete="off" spellcheck="false">
+</div>
 
 <script>
-function verify() {
-  const key = document.getElementById("key")
-    .value.trim().toUpperCase();
+const input = document.getElementById("command");
+const terminal = document.getElementById("terminal");
 
-  const message = document.getElementById("message");
+input.focus();
 
-  if (key === "ARCHIVE") {
-    message.textContent = "ACCESS GRANTED.";
+document.addEventListener("click", () => input.focus());
+
+input.addEventListener("keydown", function(e) {
+  if (e.key !== "Enter") return;
+
+  const value = input.value.trim().toUpperCase();
+
+  terminal.textContent +=
+    "\nC:\\ANOANIMUS> " + input.value + "\n";
+
+  if (value === "ARCHIVE") {
+    terminal.textContent +=
+      "ACCESS GRANTED.\nLOADING...\n";
+
+    input.disabled = true;
+
     setTimeout(() => {
-      window.location.href = "stage02.html";
-    }, 1000);
+      location.href = "stage02.html";
+    }, 1200);
+
   } else {
-    message.textContent = "ACCESS DENIED.";
+    terminal.textContent +=
+      "ERROR: INVALID COMMAND.\n";
   }
-}
+
+  input.value = "";
+  window.scrollTo(0, document.body.scrollHeight);
+});
 </script>
+
 </body>
 </html>
+
