@@ -60,30 +60,42 @@ C:\ANOANIMUS&gt;
 </div>
 
 <script>
-const form = document.getElementById("answerForm");
-const input = document.getElementById("answer");
+(function(){
+    const _0x = [
+        "\x61\x6e\x73\x77\x65\x72\x46\x6f\x72\x6d",
+        "\x61\x6e\x73\x77\x65\x72",
+        "\x53\x45\x51\x55\x45\x4e\x43\x45",
+        "\x41\x43\x43\x45\x53\x53\x20\x47\x52\x41\x4e\x54\x45\x44",
+        "\x41\x43\x43\x45\x53\x53\x20\x44\x45\x4e\x49\x45\x44",
+        "\x66\x72\x61\x67\x6d\x65\x6e\x74\x5f\x30\x30\x33\x2e\x70\x64\x66"
+    ];
 
-form.addEventListener("submit", function(e) {
-  e.preventDefault();
+    const _0xf = document.getElementById(_0x[0]);
+    const _0xi = document.getElementById(_0x[1]);
 
-  if (input.value.trim().toUpperCase() === "SEQUENCE") {
-    alert("ACCESS GRANTED");
+    _0xf.addEventListener("submit", function(_0xe){
+        _0xe.preventDefault();
 
-    const link = document.createElement("a");
-    link.href = "fragment_003.pdf";
-    link.download = "fragment_003.pdf";
+        if (_0xi.value.trim().toUpperCase() === _0x[2]) {
 
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+            alert(_0x[3]);
 
-  } else {
-    alert("ACCESS DENIED");
-  }
+            const _0xl = document.createElement("a");
+            _0xl.href = _0x[5];
+            _0xl.download = _0x[5];
 
-  input.value = "";
-  input.focus();
-});
+            document.body.appendChild(_0xl);
+            _0xl.click();
+            _0xl.remove();
+
+        } else {
+            alert(_0x[4]);
+        }
+
+        _0xi.value = "";
+        _0xi.focus();
+    });
+})();
 </script>
 
 </body>
