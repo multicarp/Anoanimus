@@ -3,7 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ANOANIMUS // 02</title>
+
 <style>
 body {
   background: black;
@@ -11,6 +13,7 @@ body {
   font: 15px Consolas, monospace;
   padding: 18px;
 }
+
 input {
   background: black;
   color: #ccc;
@@ -18,43 +21,68 @@ input {
   outline: none;
   font: inherit;
   width: 250px;
+  caret-color: #ccc;
+}
+
+a {
+  color: #ccc;
 }
 </style>
 </head>
+
 <body>
 
 <div>
 ANOANIMUS SYSTEM<br>
 -----------------<br><br>
 FILE 002 / 012<br><br>
-RECOVERED AUDIO FRAGMENT<br>
-<br>
+RECOVERED AUDIO FRAGMENT<br><br>
+
 "The sound is not the message."<br><br>
+
 <a href="unknown.wav" download>unknown.wav</a><br><br>
+
 ANALYSIS REQUIRED.<br><br>
-C:\ANOANIMUS&gt; <input id="answer" autofocus>
+
+C:\ANOANIMUS&gt;
+
+<form id="answerForm" style="display:inline;">
+  <input
+    id="answer"
+    type="text"
+    autocomplete="off"
+    autocorrect="off"
+    spellcheck="false"
+    autofocus
+  >
+</form>
+
 </div>
 
 <script>
-document.getElementById("answer").addEventListener("keydown", e => {
-  if (e.key === "Enter") {
-    if (e.target.value.trim().toUpperCase() === "SEQUENCE") {
-      alert("ACCESS GRANTED");
+const form = document.getElementById("answerForm");
+const input = document.getElementById("answer");
 
-      const link = document.createElement("a");
-      link.href = "fragment_003.pdf";
-      link.download = "fragment_003.pdf";
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
 
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+  if (input.value.trim().toUpperCase() === "SEQUENCE") {
+    alert("ACCESS GRANTED");
 
-    } else {
-      alert("ACCESS DENIED");
-    }
+    const link = document.createElement("a");
+    link.href = "fragment_003.pdf";
+    link.download = "fragment_003.pdf";
 
-    e.target.value = "";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+  } else {
+    alert("ACCESS DENIED");
   }
+
+  input.value = "";
+  input.focus();
 });
 </script>
 
