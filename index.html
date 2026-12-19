@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANOANIMUS</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  background: #050505;
+  color: #b7b7b7;
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+main {
+  width: min(440px, 90%);
+  text-align: center;
+}
+
+h1 {
+  color: #eee;
+  letter-spacing: 12px;
+  font-size: 30px;
+}
+
+p {
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #252525;
+  margin: 35px 0;
+}
+
+input, button {
+  width: 100%;
+  padding: 14px;
+  background: #0b0b0b;
+  border: 1px solid #333;
+  color: #ddd;
+  font-family: monospace;
+  margin-top: 10px;
+}
+
+button { cursor: pointer; }
+button:hover { background: #191919; }
+
+#message {
+  margin-top: 25px;
+  color: #aaa;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>ANOANIMUS</h1>
+  <p>UNKNOWN ORIGIN // NO AUTHOR</p>
+  <hr>
+  <p>IDENTIFICATION REQUIRED</p>
+
+  <input id="key" placeholder="ENTER ACCESS KEY">
+  <button onclick="verify()">SUBMIT</button>
+
+  <div id="message"></div>
+</main>
+
+<script>
+function verify() {
+  const key = document.getElementById("key")
+    .value.trim().toUpperCase();
+
+  const message = document.getElementById("message");
+
+  if (key === "ARCHIVE") {
+    message.textContent = "ACCESS GRANTED.";
+    setTimeout(() => {
+      window.location.href = "stage02.html";
+    }, 1000);
+  } else {
+    message.textContent = "ACCESS DENIED.";
+  }
+}
+</script>
+</body>
+</html>
